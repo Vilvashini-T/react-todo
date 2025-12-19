@@ -1,12 +1,13 @@
 import { useState } from "react";
 
 function TodoPage(){
-    const [items,setItems]=useState("");
+    const [items,setItems]=useState(["apple","banana"]);
     const [inputValue,setInputValue]=useState("");
    
     function handleAdd(){
         if(inputValue.trim()!=""){
-            setItems(items+inputValue+",");
+            items.push(inputValue);
+            setItems([...items]);
             setInputValue("");
         }
     }
@@ -19,7 +20,12 @@ function TodoPage(){
                 <button onClick={handleAdd}>add</button>
             </section>
             <section>
-                <p>items: {items}</p>
+                <ol className="list-decimal pl-5">
+                    {items.map((value,index)=>{
+                        // return <li>{value}</li>  TodoPage.jsx:25 Each child in a list should have a unique "key" prop.
+                        return <li key ={index}>{value}</li> 
+                    })}
+                </ol>
             </section>
         </main>
         </>
