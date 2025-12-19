@@ -1,0 +1,15 @@
+@import "tailwindcss";
+input{
+    background-color:bisque;
+    margin:2px;
+    padding: 4px;
+    color: black;
+}
+button{
+    padding: 4px;
+    border-radius: 3px;
+    min-width: 100px;
+    box-shadow: 1.5px 1.5px 1.5px 1px gray;
+    transition: all;
+    transition-duration: 0.2s;
+}
