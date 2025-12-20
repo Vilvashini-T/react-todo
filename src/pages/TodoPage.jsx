@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Card from "../components/Card";
 
 function TodoPage(){
     const [items,setItems]=useState(["apple","banana"]);
@@ -26,6 +27,10 @@ function TodoPage(){
                         return <li key ={index}>{value}</li> 
                     })}
                 </ol>
+            </section>
+            <section>
+               <Card/>
+               <Card/>
             </section>
         </main>
         </>
