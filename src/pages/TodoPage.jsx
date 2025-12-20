@@ -2,7 +2,7 @@ import { useState } from "react";
 import Card from "../components/Card";
 
 function TodoPage(){
-    const [items,setItems]=useState(["apple","banana"]);
+    const [items,setItems]=useState([]);
     const [inputValue,setInputValue]=useState("");
    
     function handleAdd(){
@@ -11,6 +11,25 @@ function TodoPage(){
             setItems([...items]);
             setInputValue("");
         }
+    }
+    function handleDelete(idx){
+        let temp=[];
+        for(let i=0;i<items.length;i++){
+            if(i!=idx)
+                temp.push(items[i]);
+        }setItems(temp);
+    }
+    function handleEdit(idx){
+        let newValue = prompt("enter new value");
+        if(newValue!=null && newValue.trim()!=""){
+            let temp=[];
+            for(let i=0;i<items.length;i++){
+                if(i==idx) temp.push(newValue);
+                else temp.push(items[i])
+            }setItems(temp);
+        }
+        else
+            alert("Invalid data");
     }
     return(
         <>
@@ -24,13 +43,14 @@ function TodoPage(){
                 <ol className="list-decimal pl-5">
                     {items.map((value,index)=>{
                         // return <li>{value}</li>  TodoPage.jsx:25 Each child in a list should have a unique "key" prop.
-                        return <li key ={index}>{value}</li> 
-                    })}
+                        return <Card  
+                        key ={index} 
+                        id={index} 
+                        title={value}
+                        handleDelete={handleDelete}//handleDelete or fn ={{handleDelete}}  
+                        handleEdit={handleEdit}/> ;
+                    })}                                 
                 </ol>
-            </section>
-            <section>
-               <Card title="HIMAWARI"/>
-               <Card title="SaRiDa"/>
             </section>
         </main>
         </>
