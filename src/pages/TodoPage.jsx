@@ -14,11 +14,11 @@ function TodoPage(){
     }
     return(
         <>
-        <main>
-            <h1>Welcome to TODO</h1>
+        <main className="min-h-screen w-screen flex flex-col justify-center items-center">
+            <h1 className="uppercase font-bold mb-5" >Welcome to TODO</h1>
             <section>
                 <input value={inputValue} onChange={(e)=>setInputValue(e.target.value)} type="text"/>
-                <button onClick={handleAdd}>add</button>
+                <button onClick={handleAdd} className="bg-green-700">add</button>
             </section>
             <section>
                 <ol className="list-decimal pl-5">
@@ -29,8 +29,8 @@ function TodoPage(){
                 </ol>
             </section>
             <section>
-               <Card/>
-               <Card/>
+               <Card title="HIMAWARI"/>
+               <Card title="SaRiDa"/>
             </section>
         </main>
         </>
